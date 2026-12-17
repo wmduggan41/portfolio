@@ -79,15 +79,22 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   color: var(--paper);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
+/* Top-bar links: gold on hover, forest green when selected (current section). */
+.wordmark, .topbar nav a {
+  text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
 .wordmark {
-  color: var(--paper); text-decoration: none;
+  color: var(--paper); margin-left: -0.8rem;
   font-weight: 800; font-stretch: 125%; font-size: 1.05rem; letter-spacing: 0.01em;
 }
-.topbar nav { display: flex; gap: clamp(0.75rem, 2vw, 1.75rem); align-items: center; }
-.topbar nav a { color: var(--silver); text-decoration: none; font-size: 0.95rem; }
-.topbar nav a:hover { color: var(--kelly); }
-.topbar .nav-cta { color: var(--black); background: var(--gold); padding: 0.35rem 0.85rem; border-radius: 3px; font-weight: 600; }
-.topbar .nav-cta:hover { color: var(--black); background: var(--gold-2); }
+.topbar nav { display: flex; gap: clamp(0.25rem, 1vw, 0.75rem); align-items: center; }
+.topbar nav a { color: var(--silver); font-size: 0.95rem; }
+.topbar .nav-cta { color: var(--black); background: var(--gold); font-weight: 600; }
+.wordmark:hover, .topbar nav a:hover { background: var(--gold); color: var(--black); }
+.wordmark.is-current, .topbar nav a.is-current,
+.wordmark:active, .topbar nav a:active { background: var(--forest); color: var(--paper); }
+.wordmark.is-current:hover, .topbar nav a.is-current:hover { background: var(--gold); color: var(--black); }
 @media (max-width: 640px) {
   .topbar nav a:not(.nav-cta) { display: none; }
 }
