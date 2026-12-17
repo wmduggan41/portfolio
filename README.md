@@ -31,7 +31,15 @@ The page has a print layout built in, so the PDF always matches the site.
 * Easiest: open https://iamduggan.com in Chrome, press Ctrl/Cmd + P, choose **Save as PDF**, paper size Letter, and save it over `resume.pdf`.
 * Scripted: see the comments in `tools/make-resume-pdf.js` (also refreshes the link-preview image).
 
-## Hosting (GitHub Pages, free)
+## Hosting
+
+The repo is already linked to a Netlify site. Either host works; pick one.
+
+### Option A: keep Netlify (no DNS change if the domain already points there)
+
+In Netlify: **Site configuration → Build & deploy → Build settings**, clear **Base directory** and **Build command**, and set **Publish directory** to `.` (the old values pointed at the Hugo folder, which no longer exists). `netlify.toml` in this repo holds the same settings.
+
+### Option B: GitHub Pages (free, one less account)
 
 One-time setup:
 
@@ -47,4 +55,4 @@ One-time setup:
 | A | @ | 185.199.111.153 |
 | CNAME | www | wmduggan41.github.io |
 
-DNS can take up to a day to settle. After that, a Netlify site (if one exists) can be deleted.
+DNS can take up to a day to settle. After that, the Netlify site can be deleted.
